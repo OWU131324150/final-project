@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>よりみち日和 PLUS | AI週末旅プランナー</title>
+<meta name="description" content="AIと一緒に、気分と予算にぴったりの国内旅行を計画。">
+<style>
+:root{--ink:#392b2d;--muted:#79676a;--rose:#a94f64;--rose-dark:#85384b;--pink:#f4d5d9;--paper:#fffdfa;--bg:#fff7f6;--line:#ebdce0;--sage:#658676;--shadow:0 8px 28px #9d667110}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.65 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:4px}a{color:var(--rose-dark)}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c36a80}header{border-bottom:1px solid var(--line);background:#fffdfa;display:flex;align-items:center;justify-content:space-between;padding:16px max(24px,calc((100vw - 1200px)/2));gap:14px}.brand{font-weight:900;color:var(--rose-dark);font-size:21px;letter-spacing:.06em;white-space:nowrap}.brand small{font-size:10px;letter-spacing:.12em;vertical-align:super;margin-left:6px;color:var(--rose)}nav{display:flex;gap:18px;font-size:13px;align-items:center}nav a{text-decoration:none;color:var(--muted)}nav a:hover{text-decoration:underline}.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.hero{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:center;margin:26px 0;padding:35px 38px;background:linear-gradient(115deg,#f8e0e2,#fff3e9);border:1px solid #f2d9da;border-radius:26px;overflow:hidden}.eyebrow{color:var(--rose-dark);font-size:12px;font-weight:800;letter-spacing:.14em}.hero h1{font-size:clamp(27px,4vw,44px);line-height:1.25;letter-spacing:.03em;margin:10px 0 12px;font-weight:850}.hero p{margin:0;color:#6c5358;font-size:14px}.hero-art{height:150px;display:grid;place-content:center;position:relative}.ticket{background:#fffdfa;transform:rotate(-6deg);padding:22px 29px;border-radius:17px;border:1px dashed #ca91a0;box-shadow:10px 12px 0 #eec4cd;color:var(--rose-dark);min-width:220px}.ticket .big{font-size:28px;font-weight:800;letter-spacing:.1em}.ticket small{display:block;letter-spacing:.12em;color:var(--muted);font-size:12px}.ticket .dots{border-top:1px dashed #dbb0b8;margin:10px 0}.layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:19px;background:var(--paper);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}.panel h2{font-size:20px;margin:0 0 5px}.panel h3{font-size:16px;margin:0 0 12px}.hint,.sub{font-size:12px;color:var(--muted);margin:0 0 16px}.fields{display:grid;gap:13px}label.field{font-weight:700;font-size:13px;display:grid;gap:5px}input,select,textarea{width:100%;border:1px solid #dfcdd1;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);min-width:0}textarea{resize:vertical;min-height:60px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:1px solid #d9a0af;background:white;color:var(--rose-dark);border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px}.btn:hover{background:#fae7eb}.primary{background:var(--rose);color:white;border-color:var(--rose);font-size:15px;padding:13px;width:100%;margin-top:6px}.primary:hover{background:var(--rose-dark)}.demo{width:100%;margin-top:9px}.tiny{font-size:11px;color:var(--muted);margin:10px 0 0}.status{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:#fff1d7;color:#72500b;font-size:13px}.status:empty{display:none}.status.error{background:#fde4e4;color:#912938}.result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.result-head h2{font-size:25px;line-height:1.4}.result-head p{font-size:13px;margin:8px 0;color:var(--muted)}.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#f7e4e7;color:var(--rose-dark);font-size:11px;font-weight:800;margin-bottom:5px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.metric{border:1px solid var(--line);background:#fff9f8;border-radius:12px;padding:12px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums;word-break:break-word}.good{color:#426b58}.bad{color:#a03348}.barhead{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin:8px 0 5px}.bar{height:13px;border-radius:999px;background:#f2e8e9;overflow:hidden}.bar div{height:100%;background:#bd7386;border-radius:999px}.budget-row{display:grid;grid-template-columns:84px 1fr 88px;align-items:center;gap:10px;font-size:13px;margin:9px 0}.budget-row strong{text-align:right;font-variant-numeric:tabular-nums}.budget-row .bar div{background:#c58293}.budget-note{font-size:12px;color:var(--muted);margin:13px 0 0}.day-title{font-size:17px;font-weight:800;margin:5px 0 17px;display:flex;align-items:center;gap:10px}.day-num{background:#f3d9df;color:var(--rose-dark);border-radius:8px;padding:5px 10px;font-size:12px;white-space:nowrap}.timeline{margin-left:5px}.stop{position:relative;border-left:2px solid #ecd1d8;padding:0 0 21px 18px;margin-left:4px}.stop:last-child{padding-bottom:0}.stop::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#bd7386;border:2px solid white}.stop-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.stop h4{font-size:16px;margin:4px 0}.time{font-size:12px;color:var(--rose-dark);font-weight:800}.cost{font-weight:750;color:var(--ink);white-space:nowrap;font-size:13px}.stop p{font-size:13px;margin:5px 0}.stop small{display:block;color:var(--muted);font-size:12px;margin:4px 0}.maplink{font-size:12px;text-decoration:none;font-weight:700}.source-list{padding-left:20px;font-size:13px;overflow-wrap:anywhere}.source-list li{margin:8px 0}.saved-item{padding:11px 0;border-top:1px solid var(--line);display:grid;gap:7px}.saved-item strong{font-size:13px;overflow-wrap:anywhere}.saved-item .row{display:flex;gap:6px}.checklist{display:grid;gap:7px}.checklist label{display:flex;gap:8px;align-items:center;font-size:13px}.checklist input{width:auto;accent-color:var(--rose)}.empty{text-align:center;padding:55px 18px;color:var(--muted)}.empty strong{display:block;font-size:20px;color:var(--ink);margin-bottom:10px}.footer{margin:15px 0 35px;text-align:center;color:var(--muted);font-size:12px}.hidden,[hidden]{display:none!important}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:26px}.hero-art{display:none}.wrap{padding:0 15px}.panel{padding:19px}header{padding:13px 15px}.brand{font-size:17px}nav{gap:10px}.metrics{gap:6px}.metric{padding:9px}.budget-row{grid-template-columns:67px 1fr 80px}}
+@media(max-width:400px){.pair{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metric{display:flex;align-items:center;justify-content:space-between}.hero h1{font-size:27px}.budget-row{grid-template-columns:60px 1fr 75px}nav a:first-child{display:none}}
+@media print{header,.hero,aside,.actions,.footer,#status,.maplink{display:none!important}.layout{display:block}.wrap{padding:0}.panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}body{background:white;color:black}}
+</style>
+</head>
+<body>
+<header><div class="brand">よりみち日和<small>PLUS</small></div><nav><a href="#planner">旅をつくる</a><a href="#saved">保存した旅</a></nav></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">WEEKEND TRIP PLANNER</div><h1>次の休日、<br>どこへよりみち？</h1><p>気分と予算から、AIがあなたらしい旅のしおりを提案。<br>行きたい場所を見つけて、旅の準備を楽しもう。</p></div><div class="hero-art" aria-hidden="true"><div class="ticket"><small>YORIMICHI PASS</small><div class="big">週末の旅</div><div class="dots"></div><small>小さな旅、大きな思い出。</small></div></div></section>
+<div class="layout">
+<aside>
+<section class="panel" id="planner"><h2>旅の条件</h2><p class="hint">国内旅行・1〜3日間の計画を作成します。</p>
+<form id="tripForm" class="fields">
+<label class="field">行き先（地域・都市）<input id="destination" required maxlength="60" placeholder="例：鎌倉、京都、金沢" value="鎌倉"></label>
+<div class="pair"><label class="field">日数<select id="days"><option value="1">日帰り</option><option value="2">1泊2日</option><option value="3">2泊3日</option></select></label><label class="field">1人の総予算（円）<input type="number" id="budget" min="1000" max="300000" step="500" value="10000" required></label></div>
+<label class="field">旅の気分<select id="mood"><option>カフェ・グルメ</option><option>自然・景色</option><option>歴史・文化</option><option>のんびり癒やし</option><option>写真・散策</option><option>買い物・体験</option></select></label>
+<label class="field">同行者<select id="companion"><option>友達</option><option>ひとり</option><option>家族</option><option>恋人</option></select></label>
+<label class="field">移動手段<select id="transport"><option>公共交通機関・徒歩</option><option>徒歩中心</option><option>車</option><option>おまかせ</option></select></label>
+<label class="field">出発地（任意）<input id="origin" maxlength="60" placeholder="例：東京駅"></label>
+<label class="field">追加の希望（任意）<textarea id="wishes" maxlength="200" placeholder="例：雨でも楽しめる場所、移動を少なめに"></textarea></label>
+<button class="btn primary" id="generate" type="submit">AIで旅程をつくる</button></form>
+<button type="button" id="demoBtn" class="btn demo">サンプル旅程を見てみる</button>
+<p class="tiny">AI生成では入力した旅の条件をサーバーとOpenAI APIに送信します。API利用料金が発生することがあります。個人情報は入力しないでください。</p>
+</section>
+<section class="panel" id="saved"><h3>保存した旅</h3><p class="hint">このブラウザ内に最大10件保存できます。</p><div id="savedList"></div></section>
+<section class="panel"><h3>持ち物チェック</h3><div id="packing" class="checklist"></div></section>
+</aside>
+<div><div id="status" role="status" aria-live="polite" class="status"></div>
+<section id="placeholder" class="panel empty"><strong>あなただけの旅を計画しよう</strong>行き先や気分を選んで、旅程を作ってみてください。<br>サンプルならAPIキーなしですぐ確認できます。</section>
+<div id="result" hidden>
+<section class="panel"><div id="modeTag" class="tag"></div><div class="result-head"><div><h2 id="planName"></h2><p id="planIntro"></p></div></div>
+<div class="actions"><button id="save" class="btn" type="button">♡ 旅程を保存</button><button id="download" class="btn" type="button">しおりを保存（TXT）</button><button id="print" class="btn" type="button">印刷・PDF</button></div>
+<div class="metrics"><div class="metric"><span>希望予算</span><strong id="target"></strong></div><div class="metric"><span>AIの概算合計</span><strong id="estimated"></strong></div><div class="metric"><span id="balanceLabel">差額</span><strong id="balance"></strong></div></div>
+<div class="barhead"><span>予算に対する見積もり</span><strong id="ratio"></strong></div><div class="bar" role="img" id="budgetMeter" aria-label=""><div id="budgetFill"></div></div>
+</section>
+<section class="panel"><h3>日別の費用（スポット費用の合計）</h3><div id="budgetChart"></div><p id="budgetNote" class="budget-note"></p></section>
+<div id="itinerary"></div>
+<section class="panel"><h3>参照したウェブページ</h3><div id="sources"></div><p class="budget-note">営業時間・定休日・交通・料金は変更される場合があります。旅行前に公式情報を確認してください。</p></section>
+</div></div></div>
+<p class="footer">よりみち日和 PLUS — 最終課題版</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), yen=n=>Number.isFinite(n)?new Intl.NumberFormat("ja-JP",{style:"currency",currency:"JPY",maximumFractionDigits:0}).format(n):"不明";
+const STORAGE="yorimichi-plus-v1", PACKING="yorimichi-packing-v1";
+const text=(v,fallback="情報なし")=>typeof v==="string"&&v.trim()?v:fallback;
+const number=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null;
+const make=(tag,cls,content)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e};
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+let current=null, busy=false;
+function status(message="",error=false){$("status").textContent=message;$("status").classList.toggle("error",error)}
+function safeUrl(v){try{const u=new URL(v);return u.protocol==="https:"?u.href:null}catch{return null}}
+function inputs(){return {destination:$("destination").value.trim(),days:Number($("days").value),budget:Number($("budget").value),mood:$("mood").value,companion:$("companion").value,transport:$("transport").value,origin:$("origin").value.trim(),wishes:$("wishes").value.trim(),title:"よりみち日和 PLUS"}}
+function normalize(payload){
+ const p=payload?.data?.[0];if(!p||!Array.isArray(p.days)||!p.days.length||p.days.length>3)throw new Error("旅程データの形式が正しくありません。");
+ return {plan:{name:text(p.name,"週末の旅"),intro:text(p.intro,""),totalBudget:number(p.totalBudget),budgetNote:text(p.budgetNote,""),days:p.days.map((d,i)=>({day:i+1,theme:text(d?.theme,"旅の予定"),stops:Array.isArray(d?.stops)?d.stops.slice(0,12).map(s=>({time:text(s?.time,"時刻未定"),place:text(s?.place,"スポット未定"),category:text(s?.category,""),description:text(s?.description,""),access:text(s?.access,""),cost:number(s?.cost)})):[]}))},sources:Array.isArray(payload.sources)?payload.sources.slice(0,20).map(s=>({title:text(s?.title,"参照元"),url:safeUrl(s?.url)})).filter(s=>s.url):[]};
+}
+function daySum(d){return d.stops.reduce((a,s)=>a+(s.cost??0),0)}
+function setCurrent(payload,preferences,isDemo=false){
+ const parsed=normalize(payload);current={...parsed,preferences,isDemo,id:Date.now().toString(36)};render();
+}
+function render(){
+ const {plan:p,preferences:q,sources,isDemo}=current;
+ $("placeholder").hidden=true;$("result").hidden=false;
+ $("modeTag").textContent=isDemo?"サンプル（固定データ）":"AI生成・ウェブ検索結果";
+ $("planName").textContent=p.name;$("planIntro").textContent=p.intro;
+ const total=p.totalBudget,b=q.budget,known=Number.isFinite(total),diff=known?b-total:null;
+ $("target").textContent=yen(b);$("estimated").textContent=yen(total);
+ $("balanceLabel").textContent=known?(diff>=0?"予算の残り":"予算オーバー"):"差額";
+ $("balance").textContent=known?yen(Math.abs(diff)):"不明";
+ $("balance").className=known?(diff>=0?"good":"bad"):"";
+ const percentage=known&&b>0?total/b*100:null;
+ $("ratio").textContent=percentage===null?"不明":Math.round(percentage)+"%";
+ $("budgetFill").style.width=percentage===null?"0%":Math.min(100,percentage)+"%";
+ $("budgetFill").style.background=percentage>100?"#b2475b":"#bd7386";
+ $("budgetMeter").setAttribute("aria-label","予算使用率 "+$("ratio").textContent);
+ const chart=$("budgetChart");chart.replaceChildren();
+ const sums=p.days.map(daySum),max=Math.max(1,...sums);let unknown=false;
+ p.days.forEach((d,i)=>{
+ const row=make("div","budget-row"),bar=make("div","bar"),fill=make("div");fill.style.width=sums[i]/max*100+"%";bar.append(fill);
+ const partial=d.stops.some(s=>s.cost===null);unknown=unknown||partial;
+ row.append(make("span","",d.day+"日目"),bar,make("strong","",yen(sums[i])+(partial?"＋":"")));chart.append(row);
+ });
+ const sum=sums.reduce((a,v)=>a+v,0);
+ const note=[p.budgetNote,"スポット費用合計："+yen(sum)+(unknown?"（不明分を除く）":""),known&&total!==sum?"AIの概算総額との差："+yen(Math.abs(total-sum))+"（交通・宿泊などの未計上費用や見積もり差があり得ます）":"",unknown?"料金不明のスポットは合計から除外しています。":""].filter(Boolean);
+ $("budgetNote").textContent=note.join(" ／ ");
+ const days=$("itinerary");days.replaceChildren();
+ p.days.forEach(d=>{
+ const card=make("section","panel"),heading=make("h3","day-title");heading.append(make("span","day-num","DAY "+d.day),make("span","",d.theme));card.append(heading);
+ const timeline=make("div","timeline");
+ d.stops.forEach(s=>{
+ const stop=make("article","stop"),top=make("div","stop-top");
+ top.append(make("span","time",s.time+(s.category?" ｜ "+s.category:"")),make("span","cost",yen(s.cost)));
+ stop.append(top,make("h4","",s.place),make("p","",s.description),make("small","",s.access?"アクセス・移動："+s.access:""));
+ const link=make("a","maplink","地図で場所を検索 ↗");link.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q.destination+" "+s.place);link.target="_blank";link.rel="noopener noreferrer";stop.append(link);timeline.append(stop);
+ });if(!d.stops.length)timeline.append(make("p","sub","詳細の提案がありません。"));card.append(timeline);days.append(card);
+ });
+ const sourceBox=$("sources");sourceBox.replaceChildren();
+ if(!sources.length)sourceBox.append(make("p","sub",isDemo?"固定のサンプルなので、ウェブ検索は行っていません。":"参照リンクは取得できませんでした。公式サイトで確認してください。"));
+ else{const ul=make("ul","source-list");sources.forEach(s=>{const li=make("li"),a=make("a","",s.title);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";li.append(a);ul.append(li)});sourceBox.append(ul)}
+}
+$("tripForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy)return;const q=inputs();
+ if(!q.destination||!Number.isInteger(q.days)||q.days<1||q.days>3||!Number.isFinite(q.budget)||q.budget<1000||q.budget>300000){status("行き先・日数・予算を確認してください。",true);return}
+ if(location.protocol==="file:"){status("AI生成は、Cloud Shell または Render の公開URLから使用してください。このファイル単体ではサンプルを確認できます。",true);return}
+ busy=true;$("generate").disabled=true;$("demoBtn").disabled=true;$("generate").textContent="旅程を考えています…";status("AIが観光スポットを検索し、旅程を考えています。1〜2分ほどかかる場合があります。");
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),150000);
+ try{const response=await fetch("/api/itinerary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(q),signal:controller.signal});const data=await response.json();if(!response.ok)throw new Error(text(data.error,"AI生成に失敗しました。"));setCurrent(data,q);status("旅程ができました。予算と参照元を確認して、旅のしおりに保存できます。");$("result").scrollIntoView({behavior:"smooth",block:"start"})}
+ catch(err){status(err.name==="AbortError"?"時間内に応答がありませんでした。少し経ってから再度お試しください。":text(err.message,"通信に失敗しました。"),true)}
+ finally{clearTimeout(timeout);busy=false;$("generate").disabled=false;$("demoBtn").disabled=false;$("generate").textContent="AIで旅程をつくる"}
+});
+const demo={data:[{name:"鎌倉でのんびり、カフェと海の小さな旅",intro:"寺社のある街を歩き、海辺でひと休みする日帰りプランの表示例です。",totalBudget:6200,budgetNote:"すべての金額・時刻は機能確認用の仮の数値です。実際の料金や営業情報ではありません。",days:[{day:1,theme:"街歩きと海辺のひと休み",stops:[{time:"10:00",place:"鶴岡八幡宮",category:"散策",description:"境内の景色を楽しみながら、ゆっくり歩く。",access:"鎌倉駅周辺から歩く想定",cost:0},{time:"12:00",place:"小町通り周辺",category:"ランチ",description:"好みのお店を見つけて昼食を取る。",access:"徒歩移動の想定",cost:1800},{time:"14:00",place:"由比ヶ浜",category:"海辺",description:"海を眺めて、写真を撮りながら休憩。",access:"徒歩または公共交通の想定",cost:0},{time:"16:00",place:"鎌倉駅周辺",category:"カフェ・お土産",description:"季節のおやつやお土産を楽しむ。",access:"帰宅前に駅周辺へ",cost:2400}]}]}],sources:[]};
+$("demoBtn").addEventListener("click",()=>{setCurrent(demo,{destination:"鎌倉",days:1,budget:10000,mood:"カフェ・グルメ",companion:"友達",transport:"公共交通機関・徒歩",origin:"",wishes:""},true);status("サンプルを表示しています。ウェブ検索やAI API呼び出しは行っていません。");$("result").scrollIntoView({behavior:"smooth",block:"start"})});
+function records(){const x=read(STORAGE,[]);return Array.isArray(x)?x.filter(v=>v&&v.plan&&v.preferences):[]}
+function renderSaved(){
+ const box=$("savedList"),rs=records();box.replaceChildren();if(!rs.length){box.append(make("p","hint","まだ保存された旅はありません。"));return}
+ rs.forEach(r=>{const item=make("div","saved-item"),row=make("div","row"),open=make("button","btn","開く"),remove=make("button","btn","削除");
+ item.append(make("strong","",r.plan.name),make("small","sub",r.isDemo?"サンプル旅程":"AI旅程"));open.addEventListener("click",()=>{current=r;render();status("保存した旅を表示しました。");$("result").scrollIntoView({behavior:"smooth",block:"start"})});remove.addEventListener("click",()=>{if(write(STORAGE,records().filter(v=>v.id!==r.id))){renderSaved();status("保存した旅を削除しました。")}else status("削除できませんでした。",true)});row.append(open,remove);item.append(row);box.append(item)
+ });
+}
+$("save").addEventListener("click",()=>{if(!current)return;const list=records();if(list.some(r=>r.id===current.id)){status("この旅程はすでに保存済みです。");return}if(list.length>=10){status("保存は10件までです。不要な旅程を削除してから保存してください。",true);return}if(write(STORAGE,[current,...list])){renderSaved();status("このブラウザに旅程を保存しました。")}else status("ブラウザに保存できませんでした。",true)});
+function documentText(){
+ const {plan:p,preferences:q,sources,isDemo}=current;
+ return ["よりみち日和 PLUS",isDemo?"【サンプル・仮の料金】":"【AI生成プラン】",p.name,p.intro,"行き先："+q.destination,"希望予算："+yen(q.budget),"AI概算合計："+yen(p.totalBudget),"スポット費用合計："+yen(p.days.reduce((a,d)=>a+daySum(d),0)),"注意："+p.budgetNote,...p.days.flatMap(d=>["","DAY "+d.day+" "+d.theme,...d.stops.flatMap(s=>[s.time+" "+s.place+" "+yen(s.cost),s.description,s.access])]),"","参照元：",...sources.map(s=>s.title+" "+s.url),"旅行前に公式の営業・料金・交通情報を確認してください。"].join("\n")
+}
+$("download").addEventListener("click",()=>{if(!current)return;const blob=new Blob(["\uFEFF",documentText()],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download="yorimichi-trip.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("print").addEventListener("click",()=>window.print());
+const things=["財布・交通系ICカード","スマートフォン・充電器","身分証明書","折りたたみ傘","飲み物","予約・チケット情報"];
+let checked=read(PACKING,[]);if(!Array.isArray(checked))checked=[];
+things.forEach((name,i)=>{const l=make("label"),c=make("input");c.type="checkbox";c.checked=checked.includes(i);c.addEventListener("change",()=>{checked=[...$("packing").querySelectorAll("input")].flatMap((v,j)=>v.checked?[j]:[]);if(!write(PACKING,checked))status("持ち物の状態を保存できませんでした。",true)});l.append(c,make("span","",name));$("packing").append(l)});
+renderSaved();
+</script>
+</body>
+</html>
